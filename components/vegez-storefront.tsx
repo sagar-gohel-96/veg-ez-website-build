@@ -44,28 +44,29 @@ const imageAssets: Record<string, string> = {
 const imageUrl = (id: string) => imageAssets[id] ?? '/images/vegez-mix.jpg'
 
 export function VegEZStorefront() {
-  const [cart, setCart] = useState<Record<number, number>>({})
+  // Cart state & handlers (commented out)
+  // const [cart, setCart] = useState<Record<number, number>>({})
   const [activeCategory, setActiveCategory] = useState('All')
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
-  const [cartOpen, setCartOpen] = useState(false)
+  // const [cartOpen, setCartOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [subscribed, setSubscribed] = useState(false)
 
-  const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0)
+  // const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0)
   const visibleProducts = useMemo(() => products.filter((product) => {
     const matchesCategory = activeCategory === 'All' || product.category === activeCategory
     const matchesQuery = `${product.name} ${product.detail}`.toLowerCase().includes(query.toLowerCase())
     return matchesCategory && matchesQuery
   }), [activeCategory, query])
-  const total = products.reduce((sum, product) => sum + product.price * (cart[product.id] || 0), 0)
+  // const total = products.reduce((sum, product) => sum + product.price * (cart[product.id] || 0), 0)
 
-  const addToCart = (id: number) => setCart((current) => ({ ...current, [id]: (current[id] || 0) + 1 }))
-  const changeQuantity = (id: number, amount: number) => setCart((current) => {
-    const next = { ...current, [id]: (current[id] || 0) + amount }
-    if (next[id] <= 0) delete next[id]
-    return next
-  })
+  // const addToCart = (id: number) => setCart((current) => ({ ...current, [id]: (current[id] || 0) + 1 }))
+  // const changeQuantity = (id: number, amount: number) => setCart((current) => {
+  //   const next = { ...current, [id]: (current[id] || 0) + amount }
+  //   if (next[id] <= 0) delete next[id]
+  //   return next
+  // })
   const shop = () => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
 
   return (
@@ -76,7 +77,7 @@ export function VegEZStorefront() {
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
           <a href="#home" onClick={() => setMenuOpen(false)}>Home</a><a href="#shop" onClick={() => setMenuOpen(false)}>Shop</a><a href="#business" onClick={() => setMenuOpen(false)}>For businesses</a><a href="#story" onClick={() => setMenuOpen(false)}>Our story</a><a href="#process" onClick={() => setMenuOpen(false)}>Our process</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
-        <div className="header-actions"><button className="icon-button search-trigger" aria-label="Search products" onClick={() => setSearchOpen(true)}><Search size={19} /></button><button className="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${count} items`}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button><button className="button button-green header-cta" onClick={shop}>Shop now <ArrowUpRight size={15} /></button><button className="icon-button menu-trigger" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
+        <div className="header-actions"><button className="icon-button search-trigger" aria-label="Search products" onClick={() => setSearchOpen(true)}><Search size={19} /></button>{/* <button className="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${count} items`}><ShoppingBag size={18} /><span>Bag</span><b>{count}</b></button> */}<button className="button button-green header-cta" onClick={shop}>Shop now <ArrowUpRight size={15} /></button><button className="icon-button menu-trigger" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
       </header>
 
       <section className="hero" id="home">
@@ -96,7 +97,7 @@ export function VegEZStorefront() {
       </div></section>
 
       <section className="shop-section" id="shop"><div className="shop-heading"><div><div className="section-kicker">A good place to begin</div><h2>Meet your <em>new helpers.</em></h2></div><p>A small sample of the VegEZ range.<br />Made for the everyday meal and everything around it.</p></div><div className="shop-toolbar"><div className="filter-tabs" role="group" aria-label="Filter products">{['All', ...products.map((product) => product.category)].map((tab) => <button key={tab} className={activeCategory === tab ? 'filter-tab active' : 'filter-tab'} onClick={() => setActiveCategory(tab)}>{tab}</button>)}</div><span className="catalog-note">SAMPLE RANGE <span>·</span> {visibleProducts.length} ITEMS</span></div>
-        {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product, index) => <article className="product-card" key={product.id}><div className={`product-photo product-${product.tone}`}><Image src={imageUrl(product.image)} alt={`${product.name}, fresh vegetables`} fill sizes="(max-width: 700px) 90vw, 25vw" /><span className="product-label">{index === 0 ? 'A VEG-EZ FAVOURITE' : 'READY WHEN YOU ARE'}</span><button className="add-button" aria-label={`Add ${product.name} to bag`} onClick={() => addToCart(product.id)}><Plus size={19} /></button></div><div className="product-details"><div><h3>{product.name}</h3><p>{product.detail}</p></div><span className="product-price">${product.price.toFixed(2)}</span></div><div className="product-size">Sample listing <span>•</span> Amount to be confirmed</div></article>)}</div> : <div className="no-results">No sample items match that search. Try another word.</div>}
+        {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product, index) => <article className="product-card" key={product.id}><div className={`product-photo product-${product.tone}`}><Image src={imageUrl(product.image)} alt={`${product.name}, fresh vegetables`} fill sizes="(max-width: 700px) 90vw, 25vw" /><span className="product-label">{index === 0 ? 'A VEG-EZ FAVOURITE' : 'READY WHEN YOU ARE'}</span>{/* <button className="add-button" aria-label={`Add ${product.name} to bag`} onClick={() => addToCart(product.id)}><Plus size={19} /></button> */}</div><div className="product-details"><div><h3>{product.name}</h3><p>{product.detail}</p></div><span className="product-price">${product.price.toFixed(2)}</span></div><div className="product-size">Sample listing <span>•</span> Amount to be confirmed</div></article>)}</div> : <div className="no-results">No sample items match that search. Try another word.</div>}
         <div className="catalog-disclaimer">Preview assortment and pricing shown for design demonstration. Final products, pack sizes and prices are to be confirmed.</div>
       </section>
 
@@ -112,7 +113,9 @@ export function VegEZStorefront() {
 
       {searchOpen && <div className="overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSearchOpen(false) }}><section className="search-panel" role="dialog" aria-modal="true" aria-label="Search sample products"><div className="drawer-header"><div><span className="section-kicker">FIND YOUR EASY</span><h2>Search the range</h2></div><button className="icon-button" aria-label="Close search" onClick={() => setSearchOpen(false)}><X /></button></div><div className="search-input-wrap"><Search size={19} /><input autoFocus value={query} onChange={(event) => { setQuery(event.target.value); setActiveCategory('All') }} placeholder="Try ‘carrots’ or ‘soup’" onKeyDown={(event) => { if (event.key === 'Enter') { setSearchOpen(false); shop() } }} /></div><button className="button button-green search-results-button" onClick={() => { setSearchOpen(false); shop() }}>Browse {visibleProducts.length} sample items <ArrowRight size={16} /></button><p>Sample catalog only. Live product search is not connected.</p></section></div>}
 
+      {/* Cart drawer (commented out)
       {cartOpen && <div className="overlay cart-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false) }}><section className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag"><div className="drawer-header"><div><span className="section-kicker">YOUR LITTLE BAG</span><h2>Looking fresh.</h2></div><button className="icon-button" aria-label="Close bag" onClick={() => setCartOpen(false)}><X /></button></div>{count === 0 ? <div className="empty-cart"><span><ShoppingBag size={29} /></span><h3>Your bag is taking a breather.</h3><p>Let’s find something to make dinner a little easier.</p><button className="button button-green" onClick={() => { setCartOpen(false); shop() }}>Explore the sample range <ArrowRight size={16} /></button></div> : <><div className="cart-lines">{products.filter((product) => cart[product.id]).map((product) => <div className="cart-line" key={product.id}><div className="cart-thumb"><Image src={imageUrl(product.image)} alt="" fill sizes="80px" /></div><div className="cart-line-info"><h3>{product.name}</h3><span>${product.price.toFixed(2)} / sample price</span><div className="quantity-control"><button aria-label={`Remove one ${product.name}`} onClick={() => changeQuantity(product.id, -1)}><Minus size={13} /></button><span>{cart[product.id]}</span><button aria-label={`Add one ${product.name}`} onClick={() => addToCart(product.id)}><Plus size={13} /></button></div></div><b>${(product.price * cart[product.id]).toFixed(2)}</b></div>)}</div><div className="cart-summary"><div><span>Sample subtotal</span><strong>${total.toFixed(2)}</strong></div><p>Checkout and delivery are not connected in this preview.</p><button className="button button-green" onClick={() => setCartOpen(false)}>Continue browsing <ArrowRight size={16} /></button></div></>}</section></div>}
+      */}
     </main>
   )
 }
